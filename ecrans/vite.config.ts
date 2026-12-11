@@ -12,5 +12,7 @@ export default defineConfig({
   build: { rollupOptions: { input: {
     main: path.resolve(__dirname, 'index.html'),
     diffusion: path.resolve(__dirname, 'diffusion.html'),
+    // écrans de prix (menu.html?n=1..4) : pages animées, rendues ensuite en vidéos pour la médiathèque
+    menu: path.resolve(__dirname, 'menu.html'),
   } } },
 })
