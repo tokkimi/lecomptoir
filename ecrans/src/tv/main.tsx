@@ -1,6 +1,6 @@
 /* Écrans de prix du Comptoir : menu.html?n=1..4 (un écran) ou menu.html (aperçu des 4).
    ?pv=<point de vente> choisit la carte des prix ; ?render=1 laisse l'outil de rendu vidéo piloter l'horloge. */
-import { StrictMode, useEffect } from 'react'
+import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/figtree/500.css'
 import '@fontsource/figtree/600.css'
@@ -144,7 +144,7 @@ function Screen() {
   }, [])
   const S = [S1, S2, S3, S4][N - 1] || S1
   return (
-    <div className="stage">
+    <div className={RENDER ? 'stage' : 'stage lite'}>
       <div className="bg"><i /><i /><i /></div>
       <S />
       <div className="corner"><Logo size={170} /></div>
@@ -154,12 +154,15 @@ function Screen() {
   )
 }
 function Wall() {
+  // un seul écran vivant à la fois : quatre écrans animés ensemble, c'est trop pour un téléphone
+  const [n, setN] = useState(1)
   useEffect(() => { document.body.classList.add('wall') }, [])
   const names = ['Bubble tea', 'Boissons chaudes', 'Smoothies & glacés', 'Petit déj & boissons']
   return <>
     <h1>Le Comptoir · écrans de prix</h1>
-    <p>Boucle de 40 secondes, les quatre écrans changent de scène en même temps.</p>
-    {names.map((t, k) => <div key={t}><p style={{ margin: '4px 4px 8px' }}>Écran {k + 1} · {t}</p><iframe src={`?n=${k + 1}&pv=${PV}`} title={t} /></div>)}
+    <p>Boucle de 40 secondes. Touchez un écran pour le voir.</p>
+    <div className="tabs">{names.map((t, k) => <button key={t} aria-pressed={n === k + 1} onClick={() => setN(k + 1)}>{k + 1} · {t}</button>)}</div>
+    <iframe key={n} src={`?n=${n}&pv=${PV}`} title={names[n - 1]} />
   </>
 }
 

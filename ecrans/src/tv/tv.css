@@ -114,3 +114,15 @@ h1 { margin: 6px 0 18px; font-size: 104px; line-height: .95; font-weight: 900; l
 .side h1.xl { font-size: 150px; }
 .col header b, .chip { white-space: nowrap; }
 .badge.xl { width: 320px; height: 320px; } .badge.xl b { font-size: 98px; } .badge.xl span { font-size: 24px; }
+
+/* aperçu en direct (téléphone, navigateur) : mêmes écrans sans les effets lourds (flous, ombres portées) qui font planter Safari sur iPhone.
+   Le rendu vidéo, lui, garde tous les effets. */
+.lite .bg i { filter: none; opacity: .5; background: radial-gradient(closest-side, #c9dcf8, transparent) !important; animation: none; }
+.lite .bg i:nth-child(3) { background: radial-gradient(closest-side, #f3e7c4, transparent) !important; }
+.lite .drink, .lite .intro .logo { filter: none; }
+.lite .intro .logo { animation-name: logoInLite; }
+@keyframes logoInLite { from { opacity: 0; transform: scale(.82); } }
+.lite .float, .lite .pearls circle { animation: none; }
+.wall .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.wall .tabs button { flex: 1; min-width: 130px; padding: 12px 10px; border: 0; border-radius: 12px; font: 700 14px Figtree, sans-serif; color: #cfe0ff; background: #17294f; }
+.wall .tabs button[aria-pressed="true"] { background: #1d56b3; color: #fff; box-shadow: 0 0 0 2px #c9a24a; }
